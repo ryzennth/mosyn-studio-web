@@ -3,11 +3,9 @@
   var root = document.documentElement;
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* 1. Repo link resolution (default ryzennth/mosyn-studio; adapts on username.github.io/<repo>/). */
+  /* 1. Repo link resolution: always uses the main software repo (never inferred from the Pages URL,
+        since the site can be hosted in a separate repo like ryzennth.github.io/mosyn-studio-web/). */
   var repo = cfg.repo || "ryzennth/mosyn-studio";
-  var host = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
-  var seg = location.pathname.split("/").filter(Boolean)[0];
-  if (host && seg && seg.indexOf(".") === -1) repo = host[1] + "/" + seg;
   if (repo) {
     document.querySelectorAll("[data-gh]").forEach(function (a) {
       a.href = "https://github.com/" + repo + a.getAttribute("data-gh");
