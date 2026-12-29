@@ -762,10 +762,56 @@ kbd {
   gap: 12px;
 }
 
+/* ---------- Floating Discord Pill ---------- */
+.discord-fab {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(22, 24, 29, 0.94);
+  border: 1px solid rgba(88, 101, 242, 0.52);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+  transition: background-color var(--t) var(--ease), border-color var(--t) var(--ease), color var(--t) var(--ease), transform 140ms var(--ease);
+}
+.discord-fab svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: #8B97F9;
+  transition: color var(--t) var(--ease);
+}
+.discord-fab:hover {
+  background: #5865F2;
+  border-color: #5865F2;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+.discord-fab:hover svg { color: #FFFFFF; }
+.discord-fab:active {
+  background: #4752C4;
+  border-color: #4752C4;
+  color: #FFFFFF;
+  transform: translateY(0);
+}
+.discord-fab:focus-visible {
+  outline: 2px solid #8B97F9;
+  outline-offset: 3px;
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   border-top: 1px solid var(--border-subtle);
-  padding: 32px 0 48px;
+  padding: 32px 0 88px;
   font-size: 14px;
   color: var(--text-secondary);
 }
@@ -867,6 +913,9 @@ kbd {
   .foot { flex-direction: column; align-items: flex-start; }
   .docs-article { gap: 40px; }
   .doc-table tbody td:first-child { white-space: normal; }
+  .discord-fab { padding: 0 14px; font-size: 13.5px; gap: 7px; }
+  .discord-fab svg { width: 16px; height: 16px; }
+  .site-footer { padding-bottom: 92px; }
 }
 
 /* ---------- Reduced Motion ---------- */
@@ -880,5 +929,5 @@ kbd {
   .intro-overlay { display: none !important; }
   html.intro .hero-inner { opacity: 1; transform: none; }
   html.reveal-ready .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-  .btn:hover, .frame:hover, .feat:hover, .effect-card:hover { transform: none !important; }
+  .btn:hover, .frame:hover, .feat:hover, .effect-card:hover, .discord-fab:hover { transform: none !important; }
 }
