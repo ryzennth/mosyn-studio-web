@@ -314,16 +314,83 @@
       }, delayMs + durationMs + 500);
     }
 
+    function runTypewriter(el, startDelayMs) {
+      if (el._typing) return;
+      var original = el.textContent.replace(/\s+/g, " ").trim();
+      var len = original.length;
+      if (!len) return;
+
+      el._typing = true;
+      el.setAttribute("aria-label", original);
+
+      /* Invisible sizer reserves the full wrapped bounding box (0px CLS). */
+      var sizer = document.createElement("span");
+      sizer.className = "type-sizer";
+      sizer.setAttribute("aria-hidden", "true");
+      sizer.textContent = original;
+
+      var live = document.createElement("span");
+      live.className = "type-live";
+      live.setAttribute("aria-hidden", "true");
+
+      var typed = document.createElement("span");
+      var cursor = document.createElement("span");
+      cursor.className = "type-cursor";
+      live.appendChild(typed);
+      live.appendChild(cursor);
+
+      el.classList.add("type-host");
+      el.replaceChildren(sizer, live);
+
+      var idx = 0;
+      var stepTimer = null;
+      var doneTimer = null;
+      var finished = false;
+
+      function finish() {
+        if (finished) return;
+        finished = true;
+        clearTimeout(stepTimer);
+        clearTimeout(doneTimer);
+        el.classList.remove("type-host");
+        el.textContent = original;
+        el._typing = false;
+      }
+
+      function step() {
+        if (finished) return;
+        idx += 1;
+        typed.textContent = original.slice(0, idx);
+        if (idx >= len) {
+          cursor.classList.add("is-done");
+          doneTimer = setTimeout(finish, 480);
+          return;
+        }
+        var ch = original.charAt(idx - 1);
+        var wait = 16;
+        if (ch === ".") wait = 140;
+        else if (ch === ",") wait = 65;
+        stepTimer = setTimeout(step, wait);
+      }
+
+      stepTimer = setTimeout(step, startDelayMs);
+      /* Safety cap: always restore full plain text cleanly if tab is backgrounded. */
+      setTimeout(finish, startDelayMs + 5000);
+    }
+
+    var typewriterTargets = Array.from(document.querySelectorAll("[data-typewriter]"));
+
     function runHeroScramble() {
       if (introDone) return;
       introDone = true;
       scrambleTargets.forEach(function (el) {
-        var kind = el.getAttribute("data-scramble");
-        if (kind === "headline") {
+        if (el.getAttribute("data-scramble") === "headline") {
           scrambleElement(el, 2000, 40);
-        } else if (kind === "lede") {
-          scrambleElement(el, 2400, 390);
         }
+      });
+      typewriterTargets.forEach(function (el) {
+        /* Start typewriter smoothly as the headline scramble nears completion. */
+        runTypewriter(el, 1650);
       });
     }
 
@@ -343,6 +410,13 @@
           scrambleElement(el, 1250, 0);
         }
       });
+    });
+  } else {
+    /* If there is no scramble target but there is a typewriter target, still handle reduced motion cleanly. */
+    Array.from(document.querySelectorAll("[data-typewriter]")).forEach(function (el) {
+      if (!el.getAttribute("aria-label")) {
+        el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
+      }
     });
   }
 })();
