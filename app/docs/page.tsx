@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import {
   EXPORT_FORMATS,
   KEYBOARD_SHORTCUTS,
+  MCP_TOOL_GROUPS,
   RELEASE_INFO,
   SITE_LINKS,
 } from "@/lib/site";
@@ -13,7 +14,7 @@ import {
 export const metadata: Metadata = {
   title: "Documentation: Mosyn Studio",
   description:
-    "User guide for Mosyn Studio on Windows: quick start, workspace tour, keyboard shortcuts, export formats, custom fonts and effects, and troubleshooting.",
+    "User guide for Mosyn Studio on Windows: quick start, workspace tour, keyboard shortcuts, export formats, custom fonts and effects, MCP server, XML templates, and troubleshooting.",
 };
 
 export default function DocsPage() {
@@ -53,8 +54,9 @@ export default function DocsPage() {
             <h3>1. Extract the release archive</h3>
             <ol className="doc-steps">
               <li>
-                Download <code>{RELEASE_INFO.archive}</code> ({RELEASE_INFO.size}
-                ) from the Releases page.
+                Download <code>{RELEASE_INFO.archive}</code>
+                {RELEASE_INFO.size ? ` (${RELEASE_INFO.size})` : ""} from the
+                Releases page.
               </li>
               <li>
                 Extract the zip into a folder you control (for example{" "}
@@ -62,18 +64,20 @@ export default function DocsPage() {
               </li>
               <li>
                 Keep the <code>assets/</code> folder directly next to{" "}
-                <code>Mosyn.exe</code>. Do not move the executable out on its
-                own, or built-in fonts and effects will not load.
+                <code>Mosyn.exe</code> and <code>MosynMCP.exe</code>. Do not
+                move either executable out on its own, or built-in fonts and
+                effects will not load.
               </li>
               <li>
-                Launch <code>Mosyn.exe</code>.
+                Launch <code>Mosyn.exe</code> to open the editor, or point an
+                MCP client at <code>MosynMCP.exe</code>.
               </li>
             </ol>
 
             <div className="doc-note">
               <strong>Folder layout:</strong> ensure your extracted directory
-              places <code>Mosyn.exe</code> directly alongside{" "}
-              <code>assets/</code> in the same parent folder.
+              places <code>Mosyn.exe</code>, <code>MosynMCP.exe</code>, and{" "}
+              <code>assets/</code> together in the same parent folder.
             </div>
 
             <h3>2. Install FFmpeg on Windows</h3>
@@ -298,6 +302,114 @@ ffmpeg -version`}</pre>
                 applied to a layer.
               </li>
             </ol>
+          </section>
+
+          <section
+            className="doc-section reveal"
+            id="mcp-server"
+            aria-labelledby="mcp-h"
+          >
+            <h2 id="mcp-h">MCP Server (MosynMCP.exe)</h2>
+            <p>
+              <code>{RELEASE_INFO.archive}</code> ships with{" "}
+              <code>MosynMCP.exe</code>, a local MCP server communicating over{" "}
+              <code>stdio</code> using JSON-RPC 2.0. AI coding agents such as
+              Antigravity, Claude Desktop, and Cursor can launch it directly to
+              inspect projects, edit layers and keyframes, preview frames, and
+              export media.
+            </p>
+
+            <h3>Client Configuration</h3>
+            <p>
+              Add the entry below to your MCP client config, replacing the path
+              with the location where you extracted{" "}
+              <code>MosynMCP.exe</code>:
+            </p>
+
+            <div className="code">
+              <div className="code-head">
+                <span>MCP configuration (JSON)</span>
+                <CopyButton targetId="cmdMcp" label="Copy config" />
+              </div>
+              <pre
+                id="cmdMcp"
+                tabIndex={0}
+                role="region"
+                aria-label="MCP server JSON configuration"
+              >{`{
+  "mcpServers": {
+    "mosyn-studio": {
+      "command": "C:\\\\Apps\\\\MosynStudio\\\\MosynMCP.exe",
+      "args": []
+    }
+  }
+}`}</pre>
+            </div>
+
+            <h3>Tool Groups</h3>
+            <div className="table-wrap">
+              <table className="doc-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Group</th>
+                    <th scope="col">Purpose</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {MCP_TOOL_GROUPS.map((item) => (
+                    <tr key={item.group}>
+                      <td>
+                        <code>{item.group}</code>
+                      </td>
+                      <td>{item.summary}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section
+            className="doc-section reveal"
+            id="xml-templates"
+            aria-labelledby="xml-h"
+          >
+            <h2 id="xml-h">XML Templates</h2>
+            <p>
+              Mosyn Studio supports an open XML template format rooted at{" "}
+              <code>&lt;mosyn-template version=&quot;1&quot;&gt;</code> so
+              compositions can be shared, versioned in Git, or generated
+              programmatically by tools and MCP agents.
+            </p>
+
+            <h3>Importing &amp; Exporting in Mosyn.exe</h3>
+            <ol className="doc-steps">
+              <li>
+                Run <strong>Export XML Template</strong> inside{" "}
+                <code>Mosyn.exe</code> to serialize a project or reusable scene
+                as a <code>.xml</code> template file.
+              </li>
+              <li>
+                Run <strong>Import XML Template</strong> inside{" "}
+                <code>Mosyn.exe</code> (or invoke the <code>xml_template</code>{" "}
+                tool group via <code>MosynMCP.exe</code>) to load a template
+                into your workspace.
+              </li>
+            </ol>
+
+            <div className="doc-note">
+              <strong>Format reference:</strong> read the full schema and
+              element reference in{" "}
+              <a
+                className="text-link"
+                href={SITE_LINKS.xmlTemplateSpec}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                docs/XML_TEMPLATE.md on GitHub
+              </a>
+              .
+            </div>
           </section>
 
           <section

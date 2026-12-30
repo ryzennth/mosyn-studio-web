@@ -10,13 +10,17 @@ export const SITE_LINKS = {
   repo: "https://github.com/ryzennth/mosyn-studio",
   releases: "https://github.com/ryzennth/mosyn-studio/releases/latest",
   issues: "https://github.com/ryzennth/mosyn-studio/issues",
+  xmlTemplateSpec:
+    "https://github.com/ryzennth/mosyn-studio/blob/main/docs/XML_TEMPLATE.md",
   discord: "https://discord.gg/7YWGY32xYR",
 } as const;
 
 export const RELEASE_INFO = {
-  version: "v1.0.0",
-  archive: "MosynStudio-v1.0.0-windows-x64.zip",
-  size: "11.10 MB",
+  version: "v1.1.0",
+  archive: "MosynStudio-v1.1.0-windows-x64.zip",
+  // Set actual archive size once published (e.g. "12.40 MB"); hidden when empty.
+  size: "",
+  binaries: "Mosyn.exe + MosynMCP.exe",
 } as const;
 
 export const HERO_COPY = {
@@ -81,11 +85,44 @@ export const EXPORT_FORMATS = [
   },
 ] as const;
 
+export const MCP_TOOL_GROUPS = [
+  {
+    group: "project",
+    summary: "Create, open, inspect, and save local projects.",
+  },
+  {
+    group: "layers/grouping",
+    summary: "Add, edit, reorder, duplicate, and group layers.",
+  },
+  {
+    group: "animation/keyframe",
+    summary: "Set keyframes, durations, and easing curves.",
+  },
+  {
+    group: "effects",
+    summary: "Browse, apply, reorder, and tune layer effects.",
+  },
+  {
+    group: "xml_template",
+    summary: "Import and export reusable <mosyn-template version=\"1\"> files.",
+  },
+  {
+    group: "render_preview_frame",
+    summary: "Render single preview frames for visual inspection.",
+  },
+  {
+    group: "export_media",
+    summary: "Export video, image sequences, or audio through FFmpeg.",
+  },
+] as const;
+
 export const DOCS_TOC = [
   { id: "quick-start", label: "Quick Start" },
   { id: "workspace-tour", label: "Workspace Tour" },
   { id: "keyboard-shortcuts", label: "Keyboard Shortcuts" },
   { id: "export-guide", label: "Export Guide" },
   { id: "custom-fonts-effects", label: "Custom Fonts & Effects" },
+  { id: "mcp-server", label: "MCP Server" },
+  { id: "xml-templates", label: "XML Templates" },
   { id: "storage-troubleshooting", label: "Storage & Troubleshooting" },
 ] as const;

@@ -53,9 +53,10 @@ export default function HomePage() {
             </div>
             <p className="fine">
               <span className="fine-meta">
-                {RELEASE_INFO.archive} &middot; {RELEASE_INFO.size}
+                {RELEASE_INFO.archive}
+                {RELEASE_INFO.size ? ` · ${RELEASE_INFO.size}` : ""}
               </span>
-              {" · MIT License · "}
+              {` · Includes ${RELEASE_INFO.binaries} · MIT License · `}
               <a className="text-link" href="#setup">
                 Build from source
               </a>
@@ -240,8 +241,11 @@ export default function HomePage() {
                 <h2 id="setup-h">Download or build it yourself.</h2>
                 <p>
                   Windows builds are published on GitHub Releases (
-                  <code>{RELEASE_INFO.archive}</code>, {RELEASE_INFO.size}). To
-                  build from source you need the Rust toolchain.
+                  <code>{RELEASE_INFO.archive}</code>
+                  {RELEASE_INFO.size ? `, ${RELEASE_INFO.size}` : ""}) and
+                  include both <code>Mosyn.exe</code> and{" "}
+                  <code>MosynMCP.exe</code>. To build from source you need the
+                  Rust toolchain.
                 </p>
               </div>
 
@@ -262,8 +266,13 @@ export default function HomePage() {
                   <div>
                     <dt>Release</dt>
                     <dd>
-                      {RELEASE_INFO.version} ({RELEASE_INFO.size})
+                      {RELEASE_INFO.version}
+                      {RELEASE_INFO.size ? ` (${RELEASE_INFO.size})` : ""}
                     </dd>
+                  </div>
+                  <div>
+                    <dt>Binaries</dt>
+                    <dd>{RELEASE_INFO.binaries}</dd>
                   </div>
                   <div>
                     <dt>License</dt>
