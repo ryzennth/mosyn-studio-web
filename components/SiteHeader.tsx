@@ -15,6 +15,8 @@ const SECTION_LINKS = [
 export function SiteHeader() {
   const pathname = usePathname() || "/";
   const isDocs = pathname.startsWith("/docs");
+  const isChangelog = pathname.startsWith("/changelog");
+  const isSubpage = isDocs || isChangelog;
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>("");
@@ -36,7 +38,7 @@ export function SiteHeader() {
         progressRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
       }
 
-      if (!isDocs) {
+      if (!isSubpage) {
         const probe = Math.min(220, window.innerHeight * 0.3);
         const atBottom =
           window.innerHeight + y >=
@@ -76,7 +78,7 @@ export function SiteHeader() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [isDocs]);
+  }, [isSubpage]);
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -111,7 +113,7 @@ export function SiteHeader() {
 
   const headerClasses = [
     "site-header",
-    scrolled || isDocs ? "solid" : "",
+    scrolled || isSubpage ? "solid" : "",
     menuOpen ? "open" : "",
   ]
     .filter(Boolean)
@@ -121,7 +123,7 @@ export function SiteHeader() {
     <header className={headerClasses} id="siteHeader" ref={headerRef}>
       <div className="scroll-progress" ref={progressRef} aria-hidden="true" />
       <div className="bar">
-        <Link className="brand" href={isDocs ? "/" : "/#top"} onClick={() => setMenuOpen(false)}>
+        <Link className="brand" href={isSubpage ? "/" : "/#top"} onClick={() => setMenuOpen(false)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className="mark"
@@ -171,8 +173,8 @@ export function SiteHeader() {
         <div className="menu" id="siteMenu">
           <nav className="links" aria-label="Primary">
             {SECTION_LINKS.map((item) => {
-              const href = isDocs ? `/#${item.id}` : `#${item.id}`;
-              const isActive = !isDocs && activeId === item.id;
+              const href = isSubpage ? `/#${item.id}` : `#${item.id}`;
+              const isActive = !isSubpage && activeId === item.id;
               return (
                 <Link
                   key={item.id}
@@ -190,6 +192,13 @@ export function SiteHeader() {
               onClick={() => setMenuOpen(false)}
             >
               Docs
+            </Link>
+            <Link
+              href="/changelog/"
+              aria-current={isChangelog ? "page" : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              Changelog
             </Link>
           </nav>
 

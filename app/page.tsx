@@ -45,7 +45,7 @@ export default function HomePage() {
                 >
                   <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
                 </svg>
-                <span>Download for Windows</span>
+                <span>Download {RELEASE_INFO.version} (Windows)</span>
               </a>
               <Link className="btn liquid-glass" href="/docs/">
                 Read Documentation
@@ -56,7 +56,11 @@ export default function HomePage() {
                 {RELEASE_INFO.archive}
                 {RELEASE_INFO.size ? ` · ${RELEASE_INFO.size}` : ""}
               </span>
-              {` · Includes ${RELEASE_INFO.binaries} · MIT License · `}
+              {` · Includes ${RELEASE_INFO.binaries} · `}
+              <Link className="text-link" href="/changelog/">
+                What&apos;s new in {RELEASE_INFO.version}
+              </Link>
+              {" · "}
               <a className="text-link" href="#setup">
                 Build from source
               </a>
@@ -271,7 +275,7 @@ export default function HomePage() {
                     </dd>
                   </div>
                   <div>
-                    <dt>Binaries</dt>
+                    <dt>Portable</dt>
                     <dd>{RELEASE_INFO.binaries}</dd>
                   </div>
                   <div>

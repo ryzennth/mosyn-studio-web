@@ -9,18 +9,21 @@ export function assetUrl(path: string): string {
 export const SITE_LINKS = {
   repo: "https://github.com/ryzennth/mosyn-studio",
   releases: "https://github.com/ryzennth/mosyn-studio/releases/latest",
+  allReleases: "https://github.com/ryzennth/mosyn-studio/releases",
   issues: "https://github.com/ryzennth/mosyn-studio/issues",
+  mcpSetupSpec:
+    "https://github.com/ryzennth/mosyn-studio/blob/main/docs/MCP_SETUP.md",
   xmlTemplateSpec:
     "https://github.com/ryzennth/mosyn-studio/blob/main/docs/XML_TEMPLATE.md",
   discord: "https://discord.gg/7YWGY32xYR",
 } as const;
 
 export const RELEASE_INFO = {
-  version: "v1.1.0",
-  archive: "MosynStudio-v1.1.0-windows-x64.zip",
+  version: "v1.2.0",
+  archive: "MosynStudio-v1.2.0-windows-x64.zip",
   // Set actual archive size once published (e.g. "12.40 MB"); hidden when empty.
   size: "",
-  binaries: "Mosyn.exe + MosynMCP.exe",
+  binaries: "Mosyn.exe + MosynMCP.exe + assets/",
 } as const;
 
 export const HERO_COPY = {
@@ -87,32 +90,38 @@ export const EXPORT_FORMATS = [
 
 export const MCP_TOOL_GROUPS = [
   {
-    group: "project",
-    summary: "Create, open, inspect, and save local projects.",
+    group: "project & assets",
+    summary:
+      "create_project, open_project, save_project, get_scene_info, undo, redo, and collect_project_assets.",
   },
   {
-    group: "layers/grouping",
-    summary: "Add, edit, reorder, duplicate, and group layers.",
+    group: "layers & grouping",
+    summary:
+      "add_layer (shape, text, media, audio, null, camera), update_layer (with intra-group parent_id and recursive cycle detection), reorder_layer, group_layers (normal/mask/exclude), and ungroup_layer.",
   },
   {
-    group: "animation/keyframe",
-    summary: "Set keyframes, durations, and easing curves.",
+    group: "camera & animation",
+    summary:
+      "set_camera (camera_type, fov, DoF, fog), set_transform, set_keyframe, remove_keyframe, batch_keyframes (atomic + single Undo), and get_keyframes.",
+  },
+  {
+    group: "text & style",
+    summary:
+      "set_text (immediate solid fill sync), measure_text (line_box vs glyph_bounds), set_fill_or_blend, and list_fonts.",
   },
   {
     group: "effects",
-    summary: "Browse, apply, reorder, and tune layer effects.",
+    summary:
+      "list_effects (min/max/default/unit/animatable metadata), add_effect, update_effect_param, keyframe_effect_param (per instance_id), and remove_effect.",
   },
   {
     group: "xml_template",
-    summary: "Import and export reusable <mosyn-template version=\"1\"> files.",
+    summary: "import_xml_template and export_xml_template for <mosyn-template version=\"1\"> files.",
   },
   {
-    group: "render_preview_frame",
-    summary: "Render single preview frames for visual inspection.",
-  },
-  {
-    group: "export_media",
-    summary: "Export video, image sequences, or audio through FFmpeg.",
+    group: "render & export",
+    summary:
+      "render_preview_frame (headless PNG) and export_media (mp4, webm, gif, png_sequence, m4a via FFmpeg).",
   },
 ] as const;
 

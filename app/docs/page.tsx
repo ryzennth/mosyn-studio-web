@@ -247,6 +247,16 @@ ffmpeg -version`}</pre>
               past source detail, and prefer PNG Sequence when you need lossless
               intermediate frames.
             </p>
+
+            <h3>Export Current Frame (PNG)</h3>
+            <p>
+              Press <kbd>Ctrl+Shift+E</kbd> (or choose{" "}
+              <strong>Export Current Frame</strong> in the toolbar) to save the
+              exact frame at the playhead as a PNG image. Enable transparent
+              alpha when needed; colors convert cleanly from linear
+              premultiplied <code>Rgba16Float</code> to straight sRGB{" "}
+              <code>RGBA8</code>.
+            </p>
           </section>
 
           <section
@@ -312,23 +322,37 @@ ffmpeg -version`}</pre>
             <h2 id="mcp-h">MCP Server (MosynMCP.exe)</h2>
             <p>
               <code>{RELEASE_INFO.archive}</code> ships with{" "}
-              <code>MosynMCP.exe</code>, a local MCP server communicating over{" "}
-              <code>stdio</code> using JSON-RPC 2.0. AI coding agents such as
-              Antigravity, Claude Desktop, and Cursor can launch it directly to
-              inspect projects, edit layers and keyframes, preview frames, and
-              export media.
+              <code>MosynMCP.exe</code>, a standalone console{" "}
+              <code>stdio</code> binary separate from the windowless desktop GUI{" "}
+              <code>Mosyn.exe</code>. It speaks JSON-RPC 2.0 over{" "}
+              <code>stdio</code> (logs go strictly to <code>stderr</code>) and
+              exposes <strong>34 tools</strong> so AI coding agents such as
+              Antigravity, Claude Desktop, and Cursor can create, inspect,
+              animate, preview, and export projects directly.
             </p>
 
-            <h3>Client Configuration</h3>
+            <div className="doc-note">
+              <strong>Live Sync &amp; Safety:</strong>{" "}
+              <code>MOSYN_AUTO_SAVE=1</code> (default) saves every mutation
+              atomically so <code>Mosyn.exe</code> hot-reloads external{" "}
+              <code>.dmproj</code> edits without losing playhead or zoom. Use{" "}
+              <code>--root &lt;dir&gt;</code> (or <code>MOSYN_MCP_ROOT</code>)
+              to confine file access to a project directory.
+            </div>
+
+            <h3>Client Configuration (mcp_config.json)</h3>
             <p>
-              Add the entry below to your MCP client config, replacing the path
-              with the location where you extracted{" "}
-              <code>MosynMCP.exe</code>:
+              Add the entry below to your MCP client config (for example
+              Antigravity <code>mcp_config.json</code>, Claude Desktop{" "}
+              <code>claude_desktop_config.json</code>, or Cursor{" "}
+              <code>.cursor/mcp.json</code>), adjusting the Windows paths to
+              your extracted folder and setting <code>MOSYN_ASSETS_DIR</code> so
+              fonts and effects resolve reliably:
             </p>
 
             <div className="code">
               <div className="code-head">
-                <span>MCP configuration (JSON)</span>
+                <span>mcp_config.json</span>
                 <CopyButton targetId="cmdMcp" label="Copy config" />
               </div>
               <pre
@@ -340,19 +364,31 @@ ffmpeg -version`}</pre>
   "mcpServers": {
     "mosyn-studio": {
       "command": "C:\\\\Apps\\\\MosynStudio\\\\MosynMCP.exe",
-      "args": []
+      "args": ["--root", "C:\\\\Users\\\\YOU\\\\MosynProjects"],
+      "env": {
+        "MOSYN_ASSETS_DIR": "C:\\\\Apps\\\\MosynStudio\\\\assets"
+      }
     }
   }
 }`}</pre>
             </div>
 
-            <h3>Tool Groups</h3>
+            <h3>Tool Groups (34 Tools in {RELEASE_INFO.version})</h3>
+            <p>
+              Notable {RELEASE_INFO.version} capabilities include{" "}
+              <code>null</code> control layers, recursive intra-group{" "}
+              <code>parent_id</code> parenting with cycle validation,{" "}
+              <code>set_camera</code>, per-<code>instance_id</code> effect
+              parameter keyframes, atomic <code>batch_keyframes</code>,{" "}
+              <code>measure_text</code>, <code>undo</code>/<code>redo</code>,
+              and <code>collect_project_assets</code>.
+            </p>
             <div className="table-wrap">
               <table className="doc-table">
                 <thead>
                   <tr>
                     <th scope="col">Group</th>
-                    <th scope="col">Purpose</th>
+                    <th scope="col">Tools &amp; Purpose</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -367,6 +403,19 @@ ffmpeg -version`}</pre>
                 </tbody>
               </table>
             </div>
+
+            <p>
+              Full reference:{" "}
+              <a
+                className="text-link"
+                href={SITE_LINKS.mcpSetupSpec}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                docs/MCP_SETUP.md on GitHub
+              </a>
+              .
+            </p>
           </section>
 
           <section
