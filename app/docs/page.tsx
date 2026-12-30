@@ -83,7 +83,7 @@ export default function DocsPage() {
 
             <h3>Shared Projects Folder</h3>
             <p>
-              Starting in {RELEASE_INFO.version}, <code>Mosyn.exe</code> and{" "}
+              Starting in v1.3.0, <code>Mosyn.exe</code> and{" "}
               <code>MosynMCP.exe</code> share one default projects directory:{" "}
               <code>&lt;Documents&gt;\Mosyn Studio\Projects\</code>{" "}
               (customizable in Settings). Open any <code>.dmproj</code> file
@@ -354,7 +354,7 @@ ffmpeg -version`}</pre>
           >
             <h2 id="ps-h">Plugin Standard (API v1) &amp; Plugin Store</h2>
             <p>
-              Added in {RELEASE_INFO.version}, the offline-first Plugin Store (
+              Added in v1.3.0, the offline-first Plugin Store (
               <code>dm-plugins</code>) loads community extensions defined by a{" "}
               <code>mosyn-plugin.toml</code> manifest without recompiling{" "}
               <code>Mosyn.exe</code>.

@@ -22,9 +22,25 @@ export interface ChangelogRelease {
  */
 export const CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
   {
-    version: "v1.3.0",
+    version: "v1.3.1",
     date: "30 Des 2026",
     isLatest: true,
+    summary:
+      "Patch release fixing Dashboard card row overflow across window sizes and displaying real project titles in the Recent Projects strip.",
+    releaseUrl: `${SITE_LINKS.repo}/releases/tag/v1.3.1`,
+    groups: [
+      {
+        category: "Fixed",
+        items: [
+          "Dashboard card row overflow: fixed bottom card action row width math and frame stroke/scrollbar reserve so project cards wrap cleanly into balanced rows without right-edge clipping across window sizes.",
+          "Recent Projects display titles: resolved .dmproj entries in the Dashboard Recent Projects strip to their real project title from the project index instead of raw UUID filenames (keeping the full path in tooltip).",
+        ],
+      },
+    ],
+  },
+  {
+    version: "v1.3.0",
+    date: "30 Des 2026",
     summary:
       "Shared default projects folder with direct .dmproj open, Plugin Standard (API v1) and offline-first Plugin Store (dm-plugins), Fullscreen Preview (F11), keyframe copy/paste, child layer effects inside groups, and dynamic multi-clip M4A export.",
     releaseUrl: `${SITE_LINKS.repo}/releases/tag/v1.3.0`,

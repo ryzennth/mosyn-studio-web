@@ -23,8 +23,8 @@ export const SITE_LINKS = {
 } as const;
 
 export const RELEASE_INFO = {
-  version: "v1.3.0",
-  archive: "MosynStudio-v1.3.0-windows-x64.zip",
+  version: "v1.3.1",
+  archive: "MosynStudio-v1.3.1-windows-x64.zip",
   // Set actual archive size once published (e.g. "12.40 MB"); hidden when empty.
   size: "",
   binaries: "Mosyn.exe + MosynMCP.exe + assets/",
