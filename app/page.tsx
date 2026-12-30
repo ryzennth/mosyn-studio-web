@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BubbleBackground } from "@/components/BubbleBackground";
+import { FluidBackground } from "@/components/FluidBackground";
 import { CopyButton } from "@/components/CopyButton";
 import { HeroCurtainParallax } from "@/components/HeroCurtainParallax";
 import { HeroTextEffects } from "@/components/HeroTextEffects";
@@ -21,7 +21,7 @@ export default function HomePage() {
 
       <main id="main">
         <section className="hero" id="top">
-          <BubbleBackground />
+          <FluidBackground />
           <div className="hero-inner" id="heroInner">
             <HeroTextEffects
               headline={HERO_COPY.headline}

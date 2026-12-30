@@ -3,7 +3,7 @@
    Dial ENERGY 1 / RHYTHM 2 / MOTION 2. Respects prefers-reduced-motion: reduce across all layers. */
 
 :root {
-  --bg-void: #050507;
+  --bg-void: #050408;
   --bg-canvas: #0E0F12;
   --bg-surface: #14161B;
   --bg-elevated: #1C1F26;
@@ -38,6 +38,8 @@ html {
   -webkit-font-smoothing: antialiased;
   scroll-padding-top: 88px;
   overflow-x: clip;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -49,6 +51,13 @@ body {
   line-height: 1.5;
   font-size: 16px;
   overflow-x: clip;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
 }
 
 a { color: inherit; text-decoration: none; }
@@ -397,7 +406,7 @@ code, kbd, pre { font-family: var(--font-mono); }
 }
 .btn svg { width: 16px; height: 16px; flex: none; }
 
-/* ---------- Sticky Hero + Bubble Background ---------- */
+/* ---------- Sticky Hero + WebGL Fluid Domain-Warp Background ---------- */
 .hero {
   position: sticky;
   top: 0;
@@ -413,166 +422,58 @@ code, kbd, pre { font-family: var(--font-mono); }
   text-align: center;
 }
 
-.bubble-field {
+.fluid-field {
   position: absolute;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+  background: var(--bg-void);
+}
+
+.fluid-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* CSS fallback when WebGL is unavailable or context is lost. */
+.fluid-fallback {
+  position: absolute;
+  inset: -16%;
   background:
-    radial-gradient(ellipse 90% 70% at 50% 0%, rgba(30, 34, 46, 0.36) 0%, rgba(5, 5, 7, 0) 65%),
-    var(--bg-void);
-}
-
-.bubble-lead-wrap {
-  position: absolute;
-  inset: 0;
-  will-change: transform;
-}
-
-.bubble {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(56px);
+    radial-gradient(ellipse 46% 42% at 24% 28%, rgba(124, 58, 237, 0.45) 0%, rgba(124, 58, 237, 0) 70%),
+    radial-gradient(ellipse 44% 38% at 78% 24%, rgba(168, 85, 247, 0.36) 0%, rgba(168, 85, 247, 0) 72%),
+    radial-gradient(ellipse 42% 36% at 62% 76%, rgba(249, 115, 22, 0.32) 0%, rgba(249, 115, 22, 0) 70%),
+    radial-gradient(ellipse 36% 32% at 32% 72%, rgba(236, 72, 153, 0.22) 0%, rgba(236, 72, 153, 0) 72%),
+    linear-gradient(145deg, #050408 0%, #0B0714 55%, #050408 100%);
   will-change: transform, opacity;
-  transform: translate3d(0, 0, 0);
-}
-
-/* Primary focal luminous orb (subtle indigo + cool slate highlight) */
-.b-1 {
-  width: clamp(320px, 38vw, 560px);
-  height: clamp(320px, 38vw, 560px);
-  top: -10%;
-  right: 8%;
-  background: radial-gradient(
-    circle at 38% 38%,
-    rgba(236, 238, 242, 0.24) 0%,
-    rgba(129, 140, 248, 0.20) 36%,
-    rgba(129, 140, 248, 0) 72%
-  );
-  opacity: 0.9;
-}
-
-/* Soft cool emerald bubble on bottom-left */
-.b-2 {
-  width: clamp(260px, 32vw, 480px);
-  height: clamp(260px, 32vw, 480px);
-  bottom: -14%;
-  left: -4%;
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(52, 211, 153, 0.16) 0%,
-    rgba(16, 185, 129, 0.08) 42%,
-    rgba(16, 185, 129, 0) 74%
-  );
-}
-
-/* Monochrome pearl bubble drifting upper-left */
-.b-3 {
-  width: clamp(220px, 26vw, 390px);
-  height: clamp(220px, 26vw, 390px);
-  top: 12%;
-  left: 10%;
-  background: radial-gradient(
-    circle at 42% 40%,
-    rgba(226, 232, 240, 0.16) 0%,
-    rgba(148, 163, 184, 0.08) 46%,
-    rgba(148, 163, 184, 0) 74%
-  );
-}
-
-/* Subtle slate-indigo orb on bottom-right */
-.b-4 {
-  width: clamp(240px, 28vw, 420px);
-  height: clamp(240px, 28vw, 420px);
-  bottom: 4%;
-  right: 6%;
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(129, 140, 248, 0.15) 0%,
-    rgba(71, 85, 105, 0.09) 48%,
-    rgba(71, 85, 105, 0) 75%
-  );
-}
-
-/* Crisp smaller pearl accent orb mid-left */
-.b-5 {
-  width: clamp(140px, 16vw, 230px);
-  height: clamp(140px, 16vw, 230px);
-  top: 48%;
-  left: 24%;
-  filter: blur(42px);
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(255, 255, 255, 0.12) 0%,
-    rgba(255, 255, 255, 0) 70%
-  );
-}
-
-/* Soft cool teal/slate wisp near top-center */
-.b-6 {
-  width: clamp(180px, 22vw, 340px);
-  height: clamp(180px, 22vw, 340px);
-  top: 22%;
-  right: 26%;
-  filter: blur(48px);
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(148, 163, 184, 0.13) 0%,
-    rgba(16, 185, 129, 0.05) 45%,
-    rgba(148, 163, 184, 0) 74%
-  );
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .b-1 { animation: floatA 18s ease-in-out infinite alternate; }
-  .b-2 { animation: floatB 22s ease-in-out infinite alternate; }
-  .b-3 { animation: floatC 19s ease-in-out infinite alternate; }
-  .b-4 { animation: floatD 24s ease-in-out infinite alternate; }
-  .b-5 { animation: floatE 15s ease-in-out infinite alternate; }
-  .b-6 { animation: floatF 21s ease-in-out infinite alternate; }
+  .fluid-fallback { animation: fluidDrift 16s ease-in-out infinite alternate; }
 }
 
-@keyframes floatA {
-  from { transform: translate3d(0, 0, 0) scale(1); opacity: 0.78; }
-  to { transform: translate3d(-44px, 32px, 0) scale(1.08); opacity: 1; }
-}
-@keyframes floatB {
-  from { transform: translate3d(0, 0, 0) scale(0.96); opacity: 0.72; }
-  to { transform: translate3d(52px, -36px, 0) scale(1.08); opacity: 0.96; }
-}
-@keyframes floatC {
-  from { transform: translate3d(0, 0, 0) scale(1); opacity: 0.68; }
-  to { transform: translate3d(38px, 42px, 0) scale(0.92); opacity: 0.95; }
-}
-@keyframes floatD {
-  from { transform: translate3d(0, 0, 0) scale(1.02); opacity: 0.66; }
-  to { transform: translate3d(-48px, -28px, 0) scale(0.94); opacity: 0.92; }
-}
-@keyframes floatE {
-  from { transform: translate3d(0, 0, 0); opacity: 0.45; }
-  to { transform: translate3d(-28px, -34px, 0); opacity: 0.85; }
-}
-@keyframes floatF {
-  from { transform: translate3d(0, 0, 0); opacity: 0.55; }
-  to { transform: translate3d(26px, 28px, 0); opacity: 0.9; }
+@keyframes fluidDrift {
+  from { transform: translate3d(-18px, 12px, 0) scale(1); opacity: 0.88; }
+  to { transform: translate3d(22px, -16px, 0) scale(1.06); opacity: 1; }
 }
 
 .hero-grain {
   position: absolute;
   inset: 0;
-  opacity: 0.032;
+  opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   background-size: 200px 200px;
 }
 
-/* Soft scrim preserves >= 4.5:1 contrast behind hero typography at every bubble position. */
+/* Soft center scrim keeps white hero typography crisp (>= 4.5:1) over molten ridges. */
 .hero-scrim {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 58% 48% at 50% 50%, rgba(5, 5, 7, 0.72) 0%, rgba(5, 5, 7, 0.25) 70%, rgba(5, 5, 7, 0) 100%),
-    linear-gradient(180deg, rgba(5, 5, 7, 0) 72%, var(--bg-void) 100%);
+    radial-gradient(ellipse 52% 42% at 50% 49%, rgba(5, 4, 8, 0.56) 0%, rgba(5, 4, 8, 0.18) 62%, rgba(5, 4, 8, 0) 100%),
+    linear-gradient(180deg, rgba(5, 4, 8, 0) 76%, var(--bg-void) 100%);
 }
 
 /* Rising curtain sheet covering the sticky hero */
@@ -600,14 +501,16 @@ h1 {
   line-height: 1.08;
   letter-spacing: -0.03em;
   text-wrap: balance;
+  text-shadow: 0 2px 24px rgba(6, 7, 11, 0.65);
 }
 
 .lede {
   max-width: 36em;
   font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   line-height: 1.6;
-  color: var(--text-secondary);
+  color: #B4BCCB;
   text-wrap: balance;
+  text-shadow: 0 1px 16px rgba(6, 7, 11, 0.72);
 }
 
 /* Scramble & Typewriter CLS-locked layers */
@@ -1200,7 +1103,7 @@ kbd {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
-  .bubble, .bubble-lead-wrap { animation: none !important; transform: none !important; }
+  .fluid-fallback { animation: none !important; transform: none !important; }
   .hero-inner { opacity: 1 !important; transform: none !important; }
   .intro-overlay { display: none !important; }
   html.intro .hero-inner { opacity: 1; transform: none; }
