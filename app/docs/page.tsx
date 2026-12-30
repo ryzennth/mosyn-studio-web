@@ -1,0 +1,408 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CopyButton } from "@/components/CopyButton";
+import { DocsToc } from "@/components/DocsToc";
+import { SiteFooter } from "@/components/SiteFooter";
+import {
+  EXPORT_FORMATS,
+  KEYBOARD_SHORTCUTS,
+  RELEASE_INFO,
+  SITE_LINKS,
+} from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Documentation: Mosyn Studio",
+  description:
+    "User guide for Mosyn Studio on Windows: quick start, workspace tour, keyboard shortcuts, export formats, custom fonts and effects, and troubleshooting.",
+};
+
+export default function DocsPage() {
+  return (
+    <>
+      <div className="docs-shell">
+        <DocsToc />
+
+        <main id="main" className="docs-article">
+          <div className="docs-hero reveal">
+            <h1>Documentation</h1>
+            <p>
+              Setup, workspace controls, keyboard shortcuts, export options, and
+              file paths for Mosyn Studio on Windows.
+            </p>
+          </div>
+
+          <section
+            className="doc-section reveal"
+            id="quick-start"
+            aria-labelledby="qs-h"
+          >
+            <h2 id="qs-h">Quick Start</h2>
+            <p>
+              Download the latest release archive from{" "}
+              <a
+                className="text-link"
+                href={SITE_LINKS.releases}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub Releases
+              </a>{" "}
+              and set up FFmpeg for media decoding and export.
+            </p>
+
+            <h3>1. Extract the release archive</h3>
+            <ol className="doc-steps">
+              <li>
+                Download <code>{RELEASE_INFO.archive}</code> ({RELEASE_INFO.size}
+                ) from the Releases page.
+              </li>
+              <li>
+                Extract the zip into a folder you control (for example{" "}
+                <code>C:\Apps\MosynStudio\</code>).
+              </li>
+              <li>
+                Keep the <code>assets/</code> folder directly next to{" "}
+                <code>Mosyn.exe</code>. Do not move the executable out on its
+                own, or built-in fonts and effects will not load.
+              </li>
+              <li>
+                Launch <code>Mosyn.exe</code>.
+              </li>
+            </ol>
+
+            <div className="doc-note">
+              <strong>Folder layout:</strong> ensure your extracted directory
+              places <code>Mosyn.exe</code> directly alongside{" "}
+              <code>assets/</code> in the same parent folder.
+            </div>
+
+            <h3>2. Install FFmpeg on Windows</h3>
+            <p>
+              Mosyn Studio uses FFmpeg as an external sidecar for video and
+              audio export. Install it with Winget in PowerShell or Windows
+              Terminal, then reopen the terminal and verify the command works.
+            </p>
+
+            <div className="code">
+              <div className="code-head">
+                <span>Install FFmpeg (PowerShell)</span>
+                <CopyButton targetId="cmdFfmpeg" label="Copy" />
+              </div>
+              <pre
+                id="cmdFfmpeg"
+                tabIndex={0}
+                role="region"
+                aria-label="Install FFmpeg commands"
+              >{`winget install Gyan.FFmpeg
+ffmpeg -version`}</pre>
+            </div>
+          </section>
+
+          <section
+            className="doc-section reveal"
+            id="workspace-tour"
+            aria-labelledby="wt-h"
+          >
+            <h2 id="wt-h">Workspace Tour</h2>
+            <p>
+              Mosyn Studio splits the desktop window into a project dashboard
+              and a four-pane motion editor.
+            </p>
+
+            <ul className="doc-list">
+              <li>
+                <strong>Dashboard:</strong> create new projects, reopen recent
+                files, and manage local workspace entries before entering the
+                editor.
+              </li>
+              <li>
+                <strong>Layers:</strong> manage layer stacking order,
+                visibility, selection, and grouping directly on the left pane.
+              </li>
+              <li>
+                <strong>GPU Preview Canvas:</strong> center wgpu viewport with
+                zoom and pan, 8 resize handles plus rotation handle on selected
+                layers, Eyedropper color sampling, and click-outside
+                deselection.
+              </li>
+              <li>
+                <strong>Inspector:</strong> context panel on the right
+                containing six tabs:
+                <ul className="doc-list doc-sublist">
+                  <li>
+                    <strong>Move &amp; Transform:</strong> XY pad, rotation
+                    dial, and numeric scrubbers for position, scale, rotation,
+                    and anchor values.
+                  </li>
+                  <li>
+                    <strong>Text &amp; Font Browser:</strong> text content,
+                    tracking, leading, paragraph wrap, and grouped font picker.
+                  </li>
+                  <li>
+                    <strong>Color:</strong> fill and swatch controls paired with
+                    the canvas Eyedropper.
+                  </li>
+                  <li>
+                    <strong>Border &amp; Shadow:</strong> stroke width, border
+                    color, and shadow offset/softness settings.
+                  </li>
+                  <li>
+                    <strong>Blending:</strong> selector for all 29 standard
+                    blend modes.
+                  </li>
+                  <li>
+                    <strong>Effects:</strong> pop-up browser that lets you
+                    search and stack any of the 80 lazy-compiled shader effects
+                    across 9 categories.
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <strong>Timeline:</strong> bottom multi-track panel with
+                vertical scrolling, <kbd>Ctrl+Scroll</kbd> zoom,{" "}
+                <kbd>Shift+Scroll</kbd> pan, magnetic snapping, Bezier Graph
+                Editor for easing curves, <code>Group</code> /{" "}
+                <code>Mask Group</code> / <code>Exclude Group</code> actions,
+                and <code>Auto-duration</code>.
+              </li>
+            </ul>
+          </section>
+
+          <section
+            className="doc-section reveal"
+            id="keyboard-shortcuts"
+            aria-labelledby="ks-h"
+          >
+            <h2 id="ks-h">Keyboard Shortcuts</h2>
+            <p>
+              Single-key playback shortcuts yield while a text field has focus.
+            </p>
+
+            <div className="table-wrap">
+              <table className="doc-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Shortcut</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {KEYBOARD_SHORTCUTS.map((row) => (
+                    <tr key={row.action}>
+                      <td>
+                        {row.keys.map((key, idx) => (
+                          <span key={key}>
+                            {idx > 0 ? " / " : ""}
+                            <kbd>{key}</kbd>
+                          </span>
+                        ))}
+                      </td>
+                      <td>{row.action}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section
+            className="doc-section reveal"
+            id="export-guide"
+            aria-labelledby="eg-h"
+          >
+            <h2 id="eg-h">Export Guide</h2>
+            <p>
+              Mosyn Studio encodes renders through FFmpeg in the background.
+              Choose the output format based on where the render will be used.
+            </p>
+
+            <div className="table-wrap">
+              <table className="doc-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Format</th>
+                    <th scope="col">Best For &amp; Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {EXPORT_FORMATS.map((item) => (
+                    <tr key={item.format}>
+                      <td>
+                        <strong>{item.format}</strong>
+                      </td>
+                      <td>{item.notes}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              <strong>Quality and bitrate tips:</strong> test a short segment
+              before exporting a long composition, avoid doubling bitrate far
+              past source detail, and prefer PNG Sequence when you need lossless
+              intermediate frames.
+            </p>
+          </section>
+
+          <section
+            className="doc-section reveal"
+            id="custom-fonts-effects"
+            aria-labelledby="cfe-h"
+          >
+            <h2 id="cfe-h">Custom Fonts &amp; Effects</h2>
+
+            <h3>Importing Custom Fonts</h3>
+            <p>
+              Mosyn Studio supports custom <code>.ttf</code> and{" "}
+              <code>.otf</code> font files through the Font Importer.
+            </p>
+            <ol className="doc-steps">
+              <li>
+                Open the <strong>Text</strong> tab inside the Inspector and open
+                the Font Browser.
+              </li>
+              <li>
+                Import a local <code>.ttf</code> or <code>.otf</code> file.
+                Imported fonts appear under the <strong>Imported</strong>{" "}
+                category.
+              </li>
+              <li>
+                When you save or share a project, Mosyn Studio bundles
+                referenced fonts with the project so typography stays consistent
+                on another machine.
+              </li>
+            </ol>
+
+            <h3>Adding Custom Effects (TOML + WGSL)</h3>
+            <p>
+              Effects live inside <code>assets/effects/</code> next to{" "}
+              <code>Mosyn.exe</code>. Each effect consists of a declarative{" "}
+              <code>.toml</code> definition paired with a GPU shader written in{" "}
+              <code>.wgsl</code>.
+            </p>
+            <ol className="doc-steps">
+              <li>
+                Open the <code>assets/effects/</code> directory alongside{" "}
+                <code>Mosyn.exe</code> (or in the repo root when running from
+                source).
+              </li>
+              <li>
+                Add a matching pair of files: one <code>.toml</code> file
+                defining the effect name, category, and parameters, and one{" "}
+                <code>.wgsl</code> file implementing the shader pass.
+              </li>
+              <li>
+                Relaunch Mosyn Studio or reopen the Effects browser. Because
+                shaders are lazy-compiled, your new effect only compiles when
+                applied to a layer.
+              </li>
+            </ol>
+          </section>
+
+          <section
+            className="doc-section reveal"
+            id="storage-troubleshooting"
+            aria-labelledby="st-h"
+          >
+            <h2 id="st-h">Storage &amp; Troubleshooting</h2>
+
+            <h3>Local Storage Locations</h3>
+            <p>
+              Mosyn Studio keeps all configuration, projects, and cache files
+              locally on your machine:
+            </p>
+            <div className="table-wrap">
+              <table className="doc-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Path</th>
+                    <th scope="col">Purpose</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <code>%APPDATA%\Mosyn\</code>
+                    </td>
+                    <td>Application configuration, preferences, and user data.</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <code>%LOCALAPPDATA%\Mosyn\</code>
+                    </td>
+                    <td>
+                      Local caches, temporary files, and generated workspace
+                      data.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>FFmpeg Not Detected</h3>
+            <ul className="doc-list">
+              <li>
+                <strong>Verify PATH:</strong> open a fresh PowerShell window and
+                run <code>ffmpeg -version</code>. If Windows reports the command
+                is not recognized, restart your shell or sign out and back in
+                after running <code>winget install Gyan.FFmpeg</code>.
+              </li>
+              <li>
+                <strong>Check sidecar placement:</strong> if you installed
+                FFmpeg manually instead of Winget, add its <code>bin/</code>{" "}
+                directory to your Windows <code>PATH</code> environment
+                variable, then relaunch <code>Mosyn.exe</code>.
+              </li>
+              <li>
+                <strong>Confirm <code>assets/</code> path:</strong> if built-in
+                fonts or effects are missing on startup, make sure{" "}
+                <code>assets/</code> sits in the exact same folder as{" "}
+                <code>Mosyn.exe</code>.
+              </li>
+            </ul>
+
+            <p>
+              Still stuck? Ask in the{" "}
+              <a
+                className="text-link"
+                href={SITE_LINKS.discord}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Discord
+              </a>{" "}
+              community or open an issue on{" "}
+              <a
+                className="text-link"
+                href={SITE_LINKS.issues}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub Issues
+              </a>{" "}
+              with your Windows version, GPU model, and the output of{" "}
+              <code>ffmpeg -version</code>.
+            </p>
+          </section>
+
+          <div className="doc-pager reveal">
+            <Link className="btn liquid-glass" href="/">
+              Back to Home
+            </Link>
+            <a
+              className="btn liquid-glass-primary"
+              href={SITE_LINKS.releases}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Download for Windows
+            </a>
+          </div>
+        </main>
+      </div>
+
+      <SiteFooter mode="docs" />
+    </>
+  );
+}
