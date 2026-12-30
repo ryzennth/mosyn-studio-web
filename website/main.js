@@ -204,7 +204,7 @@
     var POOL_NARROW = "iljfrtI1";
     var POOL_WIDE = "MWmw#%&";
     var POOL_NORMAL = "ABCDEFGHJKLNOPQRSTUVXYZabcdefghknopqsuvxyz023456789*+";
-    var GLYPH_STEP_MS = 38;
+    var GLYPH_STEP_MS = 50;
     var introDone = false;
 
     function pickGlyph(ch) {
@@ -291,8 +291,8 @@
         if (startAt === null) startAt = now;
         var elapsed = now - startAt;
         var progress = Math.min(1, elapsed / durationMs);
-        /* Gentle ease-out so the final characters snap neatly into place. */
-        var eased = 1 - Math.pow(1 - progress, 1.85);
+        /* Smooth ease-out so every letter locking left-to-right reads clearly. */
+        var eased = 1 - Math.pow(1 - progress, 1.55);
         var lockedCount = Math.floor(eased * len);
 
         if (now - lastChurn >= GLYPH_STEP_MS) {
@@ -320,9 +320,9 @@
       scrambleTargets.forEach(function (el) {
         var kind = el.getAttribute("data-scramble");
         if (kind === "headline") {
-          scrambleElement(el, 920, 40);
+          scrambleElement(el, 2000, 40);
         } else if (kind === "lede") {
-          scrambleElement(el, 1020, 180);
+          scrambleElement(el, 2400, 390);
         }
       });
     }
@@ -340,7 +340,7 @@
     document.querySelectorAll("[data-scramble-hover]").forEach(function (el) {
       el.addEventListener("pointerenter", function () {
         if (introDone && (!hoverMedia || hoverMedia.matches) && !el._scrambling) {
-          scrambleElement(el, 760, 0);
+          scrambleElement(el, 1250, 0);
         }
       });
     });
