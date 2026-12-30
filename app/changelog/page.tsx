@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CHANGELOG_RELEASES } from "@/lib/changelog";
-import { SITE_LINKS } from "@/lib/site";
+import { RELEASE_INFO, SITE_LINKS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Changelog: Mosyn Studio",
@@ -31,7 +31,7 @@ export default function ChangelogPage() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Download Latest (v1.2.0)
+                Download Latest ({RELEASE_INFO.version})
               </a>
             </div>
           </div>

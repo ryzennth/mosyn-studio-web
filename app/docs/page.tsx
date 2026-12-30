@@ -69,8 +69,9 @@ export default function DocsPage() {
                 effects will not load.
               </li>
               <li>
-                Launch <code>Mosyn.exe</code> to open the editor, or point an
-                MCP client at <code>MosynMCP.exe</code>.
+                Launch <code>Mosyn.exe</code> to open the editor, pass a project
+                path directly (<code>Mosyn.exe path\to\project.dmproj</code>),
+                or point an MCP client at <code>MosynMCP.exe</code>.
               </li>
             </ol>
 
@@ -78,6 +79,28 @@ export default function DocsPage() {
               <strong>Folder layout:</strong> ensure your extracted directory
               places <code>Mosyn.exe</code>, <code>MosynMCP.exe</code>, and{" "}
               <code>assets/</code> together in the same parent folder.
+            </div>
+
+            <h3>Shared Projects Folder</h3>
+            <p>
+              Starting in {RELEASE_INFO.version}, <code>Mosyn.exe</code> and{" "}
+              <code>MosynMCP.exe</code> share one default projects directory:{" "}
+              <code>&lt;Documents&gt;\Mosyn Studio\Projects\</code>{" "}
+              (customizable in Settings). Open any <code>.dmproj</code> file
+              using <strong>Open Project</strong> (<kbd>Ctrl+O</kbd>),
+              drag-and-drop onto the Dashboard or Editor, or CLI launch:
+            </p>
+            <div className="code">
+              <div className="code-head">
+                <span>Open a project from CLI</span>
+                <CopyButton targetId="cmdOpenCli" label="Copy" />
+              </div>
+              <pre
+                id="cmdOpenCli"
+                tabIndex={0}
+                role="region"
+                aria-label="Open a project from CLI"
+              >{`Mosyn.exe "C:\\Users\\YOU\\Documents\\Mosyn Studio\\Projects\\intro.dmproj"`}</pre>
             </div>
 
             <h3>2. Install FFmpeg on Windows</h3>
@@ -115,18 +138,26 @@ ffmpeg -version`}</pre>
 
             <ul className="doc-list">
               <li>
-                <strong>Dashboard:</strong> create new projects, reopen recent
-                files, and manage local workspace entries before entering the
-                editor.
+                <strong>Dashboard:</strong> auto-scans the shared default
+                projects folder with <strong>Refresh</strong>,{" "}
+                <strong>Open Project</strong>, and{" "}
+                <strong>Open Projects Folder</strong>, plus a Recent Projects
+                strip (up to 10 entries, safe for missing files).
               </li>
               <li>
                 <strong>Layers:</strong> manage layer stacking order,
                 visibility, selection, and grouping directly on the left pane.
+                Enabled child layer effects now render inside{" "}
+                <code>Normal</code>, <code>Mask</code>, and <code>Exclude</code>{" "}
+                groups.
               </li>
               <li>
                 <strong>GPU Preview Canvas:</strong> center wgpu viewport with
-                zoom and pan, 8 resize handles plus rotation handle on selected
-                layers, Eyedropper color sampling, and click-outside
+                resolution scale (<code>Full</code> / <code>Half</code> /{" "}
+                <code>Quarter</code>), <strong>Fullscreen Preview</strong> (
+                <kbd>F11</kbd> / <kbd>Esc</kbd>) with floating transport bar up
+                to 1920x1080, zoom and pan, 8 resize handles plus rotation
+                handle, Eyedropper color sampling, and click-outside
                 deselection.
               </li>
               <li>
@@ -163,11 +194,13 @@ ffmpeg -version`}</pre>
               </li>
               <li>
                 <strong>Timeline:</strong> bottom multi-track panel with
-                vertical scrolling, <kbd>Ctrl+Scroll</kbd> zoom,{" "}
-                <kbd>Shift+Scroll</kbd> pan, magnetic snapping, Bezier Graph
-                Editor for easing curves, <code>Group</code> /{" "}
-                <code>Mask Group</code> / <code>Exclude Group</code> actions,
-                and <code>Auto-duration</code>.
+                vertical scrolling, smooth playback auto-follow with lookahead,{" "}
+                <kbd>Ctrl+Scroll</kbd> zoom, <kbd>Shift+Scroll</kbd> pan,
+                magnetic snapping, keyframe copy/paste (<kbd>Ctrl+C</kbd> /{" "}
+                <kbd>Ctrl+V</kbd>), Bezier Graph Editor for easing curves,{" "}
+                <code>Group</code> / <code>Mask Group</code> /{" "}
+                <code>Exclude Group</code> actions, and{" "}
+                <code>Auto-duration</code>.
               </li>
             </ul>
           </section>
@@ -316,6 +349,108 @@ ffmpeg -version`}</pre>
 
           <section
             className="doc-section reveal"
+            id="plugin-standard"
+            aria-labelledby="ps-h"
+          >
+            <h2 id="ps-h">Plugin Standard (API v1) &amp; Plugin Store</h2>
+            <p>
+              Added in {RELEASE_INFO.version}, the offline-first Plugin Store (
+              <code>dm-plugins</code>) loads community extensions defined by a{" "}
+              <code>mosyn-plugin.toml</code> manifest without recompiling{" "}
+              <code>Mosyn.exe</code>.
+            </p>
+
+            <h3>Supported Plugin Kinds</h3>
+            <div className="table-wrap">
+              <table className="doc-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Kind</th>
+                    <th scope="col">Contents &amp; Behavior</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <code>effect</code>
+                    </td>
+                    <td>
+                      <code>.wgsl</code> shader and <code>.toml</code> schema in{" "}
+                      <code>effects/</code>, loaded into the GPU compositor for
+                      live preview and export.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <code>sidecar_tool</code>
+                    </td>
+                    <td>
+                      Standalone executable in <code>bin/</code> communicating
+                      via newline-delimited JSON-RPC 2.0 over{" "}
+                      <code>stdio</code> (<code>plugin/info</code>,{" "}
+                      <code>plugin/run</code>).
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <code>template_pack</code>
+                    </td>
+                    <td>
+                      Reusable Open XML <code>&lt;mosyn-template version=&quot;1&quot;&gt;</code>{" "}
+                      files in <code>templates/</code>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <code>script_pack</code>
+                    </td>
+                    <td>
+                      Rhai expression presets (<code>.rhai</code>) in{" "}
+                      <code>scripts/</code>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <code>font_pack</code>
+                    </td>
+                    <td>
+                      Openly licensed <code>.ttf</code>/<code>.otf</code> fonts
+                      in <code>fonts/</code> with accompanying license files.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div className="doc-note">
+              <strong>Security &amp; local install:</strong> packages are
+              checked with a pure-Rust FIPS 180-4 SHA-256 verifier plus zip-slip
+              and size guards. Test local folders through{" "}
+              <strong>Plugins &gt; Installed &gt; Install Folder</strong>. Read
+              the full spec in{" "}
+              <a
+                className="text-link"
+                href={SITE_LINKS.pluginStandardSpec}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                docs/PLUGIN_STANDARD.md
+              </a>{" "}
+              and the registry schema in{" "}
+              <a
+                className="text-link"
+                href={SITE_LINKS.pluginRegistrySpec}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                plugins/README.md
+              </a>
+              .
+            </div>
+          </section>
+
+          <section
+            className="doc-section reveal"
             id="mcp-server"
             aria-labelledby="mcp-h"
           >
@@ -337,7 +472,11 @@ ffmpeg -version`}</pre>
               atomically so <code>Mosyn.exe</code> hot-reloads external{" "}
               <code>.dmproj</code> edits without losing playhead or zoom. Use{" "}
               <code>--root &lt;dir&gt;</code> (or <code>MOSYN_MCP_ROOT</code>)
-              to confine file access to a project directory.
+              to confine file access to a project directory. When{" "}
+              <code>--root</code> is unset, <code>create_project</code> and{" "}
+              <code>save_project</code> default to{" "}
+              <code>&lt;Documents&gt;\Mosyn Studio\Projects\</code> so
+              generated projects appear automatically on the Dashboard.
             </div>
 
             <h3>Client Configuration (mcp_config.json)</h3>
@@ -375,11 +514,10 @@ ffmpeg -version`}</pre>
 
             <h3>Tool Groups (34 Tools in {RELEASE_INFO.version})</h3>
             <p>
-              Notable {RELEASE_INFO.version} capabilities include{" "}
-              <code>null</code> control layers, recursive intra-group{" "}
-              <code>parent_id</code> parenting with cycle validation,{" "}
-              <code>set_camera</code>, per-<code>instance_id</code> effect
-              parameter keyframes, atomic <code>batch_keyframes</code>,{" "}
+              Core capabilities include <code>null</code> control layers,
+              recursive intra-group <code>parent_id</code> parenting with cycle
+              validation, <code>set_camera</code>, per-<code>instance_id</code>{" "}
+              effect parameter keyframes, atomic <code>batch_keyframes</code>,{" "}
               <code>measure_text</code>, <code>undo</code>/<code>redo</code>,
               and <code>collect_project_assets</code>.
             </p>
@@ -482,6 +620,16 @@ ffmpeg -version`}</pre>
                   </tr>
                 </thead>
                 <tbody>
+                  <tr>
+                    <td>
+                      <code>&lt;Documents&gt;\Mosyn Studio\Projects\</code>
+                    </td>
+                    <td>
+                      Shared default projects folder scanned by the Dashboard
+                      and used by <code>MosynMCP.exe</code> when{" "}
+                      <code>--root</code> is unset (customizable in Settings).
+                    </td>
+                  </tr>
                   <tr>
                     <td>
                       <code>%APPDATA%\Mosyn\</code>

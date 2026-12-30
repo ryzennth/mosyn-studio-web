@@ -22,12 +22,37 @@ export interface ChangelogRelease {
  */
 export const CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
   {
-    version: "v1.2.0",
+    version: "v1.3.0",
     date: "30 Des 2026",
     isLatest: true,
     summary:
+      "Shared default projects folder with direct .dmproj open, Plugin Standard (API v1) and offline-first Plugin Store (dm-plugins), Fullscreen Preview (F11), keyframe copy/paste, child layer effects inside groups, and dynamic multi-clip M4A export.",
+    releaseUrl: `${SITE_LINKS.repo}/releases/tag/v1.3.0`,
+    groups: [
+      {
+        category: "Added",
+        items: [
+          "Shared default projects folder (<Documents>\\Mosyn Studio\\Projects\\, customizable in Settings) shared by Mosyn.exe and MosynMCP.exe, with Dashboard auto-scan, Refresh, Open Project..., Open Projects Folder, Recent Projects strip (max 10), Ctrl+O shortcut, drag-and-drop .dmproj, and CLI launch (Mosyn.exe path\\to\\project.dmproj).",
+          "Plugin Standard (API v1) and offline-first Plugin Store (crates/dm-plugins): mosyn-plugin.toml manifest (effect, sidecar_tool, template_pack, script_pack, font_pack), pure-Rust FIPS 180-4 SHA-256 verifier, zip-slip and size-guarded installer, PluginRegistry, StoreCatalog client, JSON-RPC 2.0 sidecar_tool host runner, starter plugin scaffolding, docs/PLUGIN_STANDARD.md, plugins/registry.json, and example warm_vintage_effect plugin.",
+          "Editor navigation and preview: ArrowUp/ArrowDown jump to selected layer end/start (or composition end/start), smooth playback timeline auto-follow with lookahead, Fullscreen Preview (F11 / Esc) with floating transport bar up to 1920x1080, and keyframe copy/paste (Ctrl+C / Ctrl+V).",
+          "Refreshed README.md and CONTRIBUTING.md with the 8-crate architecture overview, links to docs/PLUGIN_STANDARD.md, docs/MCP_SETUP.md, and docs/XML_TEMPLATE.md, and updated keyboard shortcuts.",
+        ],
+      },
+      {
+        category: "Fixed",
+        items: [
+          "Child layer effects inside groups: encode_group_into_layer() in dm-render now executes each child element's enabled effect stack (including Dual Kawase / Edge Blur and backdrop reads) in isolated scratch buffers for Normal, Mask, and Exclude groups.",
+          "Dynamic M4aAudio multi-clip export: replaced hardcoded [1:a]..[4:a] stream replacement with build_audio_filter_complex_with_offset(..., 0) so audio-only exports work reliably with 5+ audio clips.",
+        ],
+      },
+    ],
+  },
+  {
+    version: "v1.2.0",
+    date: "30 Des 2026",
+    summary:
       "MCP Server expanded to 34 tools, Export Current Frame (PNG), live .dmproj hot-reload, media/audio/font fixes, and 59/59 workspace tests passing.",
-    releaseUrl: SITE_LINKS.releases,
+    releaseUrl: `${SITE_LINKS.repo}/releases/tag/v1.2.0`,
     groups: [
       {
         category: "Added",

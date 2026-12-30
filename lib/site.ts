@@ -15,12 +15,16 @@ export const SITE_LINKS = {
     "https://github.com/ryzennth/mosyn-studio/blob/main/docs/MCP_SETUP.md",
   xmlTemplateSpec:
     "https://github.com/ryzennth/mosyn-studio/blob/main/docs/XML_TEMPLATE.md",
+  pluginStandardSpec:
+    "https://github.com/ryzennth/mosyn-studio/blob/main/docs/PLUGIN_STANDARD.md",
+  pluginRegistrySpec:
+    "https://github.com/ryzennth/mosyn-studio/blob/main/plugins/README.md",
   discord: "https://discord.gg/7YWGY32xYR",
 } as const;
 
 export const RELEASE_INFO = {
-  version: "v1.2.0",
-  archive: "MosynStudio-v1.2.0-windows-x64.zip",
+  version: "v1.3.0",
+  archive: "MosynStudio-v1.3.0-windows-x64.zip",
   // Set actual archive size once published (e.g. "12.40 MB"); hidden when empty.
   size: "",
   binaries: "Mosyn.exe + MosynMCP.exe + assets/",
@@ -47,17 +51,32 @@ export const EFFECT_CATEGORIES = [
 export const KEYBOARD_SHORTCUTS = [
   { keys: ["Space"], action: "Play or pause preview playback." },
   { keys: ["J", "K", "L"], action: "Shuttle reverse, pause, or play forward." },
-  { keys: ["←", "→"], action: "Step backward or forward along the timeline." },
+  { keys: ["←", "→"], action: "Step backward or forward 1 frame." },
+  {
+    keys: ["↑", "↓"],
+    action:
+      "Jump to selected layer end or start (or composition end or start).",
+  },
+  { keys: ["F11", "Esc"], action: "Toggle or exit Fullscreen Preview." },
+  { keys: ["Ctrl+O", "Ctrl+S"], action: "Open or save a .dmproj project bundle." },
+  { keys: ["Ctrl+Shift+E"], action: "Export current frame as PNG." },
   { keys: ["Ctrl+Z"], action: "Undo the last action." },
   { keys: ["Ctrl+Shift+Z", "Ctrl+Y"], action: "Redo the undone action." },
-  { keys: ["Ctrl+S"], action: "Save the current project." },
+  {
+    keys: ["Ctrl+C", "Ctrl+V"],
+    action: "Copy or paste the selected keyframe at the playhead.",
+  },
   { keys: ["Ctrl+D"], action: "Duplicate selected layer(s)." },
   { keys: ["Ctrl+G"], action: "Group selected layers." },
   { keys: ["Ctrl+Shift+G"], action: "Ungroup the selected group." },
   { keys: ["Shift+Click"], action: "Select a contiguous range of layers." },
   { keys: ["Ctrl+Click"], action: "Toggle individual layers in a multi-selection." },
-  { keys: ["Esc"], action: "Deselect layers or dismiss open pop-ups." },
-  { keys: ["Del"], action: "Delete selected layer(s) or keyframes." },
+  { keys: ["Esc"], action: "Cancel modal or Eyedropper, or clear selection." },
+  { keys: ["Del"], action: "Delete selected keyframe or layer(s)." },
+  {
+    keys: ["Ctrl+Wheel", "Shift+Wheel"],
+    action: "Zoom or pan horizontally over the Timeline.",
+  },
 ] as const;
 
 export const EXPORT_FORMATS = [
@@ -92,7 +111,7 @@ export const MCP_TOOL_GROUPS = [
   {
     group: "project & assets",
     summary:
-      "create_project, open_project, save_project, get_scene_info, undo, redo, and collect_project_assets.",
+      "create_project, open_project, save_project (defaults to <Documents>\\Mosyn Studio\\Projects\\ when --root is unset), get_scene_info, undo, redo, and collect_project_assets.",
   },
   {
     group: "layers & grouping",
@@ -131,6 +150,7 @@ export const DOCS_TOC = [
   { id: "keyboard-shortcuts", label: "Keyboard Shortcuts" },
   { id: "export-guide", label: "Export Guide" },
   { id: "custom-fonts-effects", label: "Custom Fonts & Effects" },
+  { id: "plugin-standard", label: "Plugin Standard" },
   { id: "mcp-server", label: "MCP Server" },
   { id: "xml-templates", label: "XML Templates" },
   { id: "storage-troubleshooting", label: "Storage & Troubleshooting" },
