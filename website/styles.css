@@ -331,6 +331,28 @@ code, kbd, pre { font-family: var(--font-mono); }
   gap: 24px;
 }
 
+/* Text scramble layers: invisible sizer locks exact bounding box so zero CLS occurs. */
+.scramble-host {
+  position: relative;
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.scramble-sizer {
+  visibility: hidden;
+  user-select: none;
+  pointer-events: none;
+}
+.scramble-live {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sc-glyph { color: #9CA3B2; }
+.lede .sc-glyph { color: #9299AA; }
+
+h1[data-scramble-hover] { cursor: default; }
+
 h1 {
   font-size: clamp(2.5rem, 1.6rem + 3.6vw, 3.5rem);
   font-weight: 700;
@@ -930,4 +952,5 @@ kbd {
   html.intro .hero-inner { opacity: 1; transform: none; }
   html.reveal-ready .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   .btn:hover, .frame:hover, .feat:hover, .effect-card:hover, .discord-fab:hover { transform: none !important; }
+  .sc-glyph { color: inherit !important; }
 }

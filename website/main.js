@@ -196,4 +196,153 @@
       });
     });
   });
+
+  /* 8. Hero Text Scramble / Decrypt Reveal (runs once after intro fade-out; skipped under reduced motion).
+     Uses an invisible sizer holding the exact original text to guarantee 0px layout shift (CLS). */
+  var scrambleTargets = Array.from(document.querySelectorAll("[data-scramble]"));
+  if (scrambleTargets.length && !reduceMotion) {
+    var POOL_NARROW = "iljfrtI1";
+    var POOL_WIDE = "MWmw#%&";
+    var POOL_NORMAL = "ABCDEFGHJKLNOPQRSTUVXYZabcdefghknopqsuvxyz023456789*+";
+    var GLYPH_STEP_MS = 38;
+    var introDone = false;
+
+    function pickGlyph(ch) {
+      var pool = POOL_NORMAL;
+      if ("iljfrtI1".indexOf(ch) !== -1) pool = POOL_NARROW;
+      else if ("MWmw".indexOf(ch) !== -1) pool = POOL_WIDE;
+      return pool.charAt(Math.floor(Math.random() * pool.length));
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function scrambleElement(el, durationMs, delayMs) {
+      if (el._scrambling) return;
+      var original = el._origText;
+      if (!original) {
+        original = el.textContent.replace(/\s+/g, " ").trim();
+        el._origText = original;
+        el.setAttribute("aria-label", original);
+      }
+      var len = original.length;
+      if (!len) return;
+
+      el._scrambling = true;
+      var sizer = document.createElement("span");
+      sizer.className = "scramble-sizer";
+      sizer.setAttribute("aria-hidden", "true");
+      sizer.textContent = original;
+
+      var live = document.createElement("span");
+      live.className = "scramble-live";
+      live.setAttribute("aria-hidden", "true");
+
+      el.classList.add("scramble-host");
+      el.replaceChildren(sizer, live);
+
+      /* Cache per-frame glyphs so characters churn at a calm cadence instead of every monitor refresh. */
+      var frameGlyphs = new Array(len);
+      var lastChurn = 0;
+
+      function refreshGlyphs() {
+        for (var i = 0; i < len; i++) {
+          var ch = original.charAt(i);
+          if (ch === " " || ch === "." || ch === "," || ch === "+" || ch === "-") {
+            frameGlyphs[i] = ch;
+          } else {
+            frameGlyphs[i] = pickGlyph(ch);
+          }
+        }
+      }
+      refreshGlyphs();
+
+      var startAt = null;
+      var timerId = setTimeout(function () {
+        requestAnimationFrame(tick);
+      }, delayMs);
+
+      function render(lockedCount) {
+        var locked = original.slice(0, lockedCount);
+        var tail = "";
+        for (var i = lockedCount; i < len; i++) {
+          var ch = original.charAt(i);
+          tail += (ch === " " || ch === "." || ch === "," || ch === "+" || ch === "-") ? ch : frameGlyphs[i];
+        }
+        if (tail) {
+          live.innerHTML = escapeHtml(locked) + '<span class="sc-glyph">' + escapeHtml(tail) + "</span>";
+        } else {
+          live.textContent = locked;
+        }
+      }
+
+      /* Paint initial scrambled frame immediately so no abrupt flash appears before delay finishes. */
+      render(0);
+
+      function finish() {
+        clearTimeout(timerId);
+        el.classList.remove("scramble-host");
+        el.textContent = original;
+        el._scrambling = false;
+      }
+
+      function tick(now) {
+        if (startAt === null) startAt = now;
+        var elapsed = now - startAt;
+        var progress = Math.min(1, elapsed / durationMs);
+        /* Gentle ease-out so the final characters snap neatly into place. */
+        var eased = 1 - Math.pow(1 - progress, 1.85);
+        var lockedCount = Math.floor(eased * len);
+
+        if (now - lastChurn >= GLYPH_STEP_MS) {
+          refreshGlyphs();
+          lastChurn = now;
+        }
+
+        if (progress >= 1) {
+          finish();
+          return;
+        }
+        render(lockedCount);
+        requestAnimationFrame(tick);
+      }
+
+      /* Safety cap: always restore original text cleanly if tab is backgrounded. */
+      setTimeout(function () {
+        if (el._scrambling) finish();
+      }, delayMs + durationMs + 500);
+    }
+
+    function runHeroScramble() {
+      if (introDone) return;
+      introDone = true;
+      scrambleTargets.forEach(function (el) {
+        var kind = el.getAttribute("data-scramble");
+        if (kind === "headline") {
+          scrambleElement(el, 920, 40);
+        } else if (kind === "lede") {
+          scrambleElement(el, 1020, 180);
+        }
+      });
+    }
+
+    /* Trigger right when the intro overlay starts fading out (or right away if skipped). */
+    if (!root.classList.contains("intro") || root.classList.contains("intro-leaving") || window.__mosynIntroLeft) {
+      runHeroScramble();
+    } else {
+      window.addEventListener("mosyn:intro-leaving", runHeroScramble, { once: true });
+      setTimeout(runHeroScramble, 1100);
+    }
+
+    /* Optional single-pass replay when hovering the headline on pointer devices. */
+    var hoverMedia = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)");
+    document.querySelectorAll("[data-scramble-hover]").forEach(function (el) {
+      el.addEventListener("pointerenter", function () {
+        if (introDone && (!hoverMedia || hoverMedia.matches) && !el._scrambling) {
+          scrambleElement(el, 760, 0);
+        }
+      });
+    });
+  }
 })();

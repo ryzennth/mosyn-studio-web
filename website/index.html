@@ -44,7 +44,9 @@
         function leave() {
           if (left) return;
           left = true;
+          window.__mosynIntroLeft = true;
           root.classList.add("intro-leaving");
+          try { window.dispatchEvent(new CustomEvent("mosyn:intro-leaving")); } catch (e) {}
           setTimeout(function () { root.classList.remove("intro", "intro-leaving"); }, OUT + 60);
         }
         function afterLoad() { setTimeout(leave, Math.max(0, MIN - (performance.now() - t0))); }
@@ -118,8 +120,8 @@
     <section class="hero" id="top">
       <div class="hero-ribbons" aria-hidden="true"></div>
       <div class="hero-inner">
-        <h1>Motion graphics editor for Windows.</h1>
-        <p class="lede">
+        <h1 data-scramble="headline" data-scramble-hover aria-label="Motion graphics editor for Windows.">Motion graphics editor for Windows.</h1>
+        <p class="lede" data-scramble="lede" aria-label="Mosyn Studio is a native Rust app that renders on the GPU through wgpu. It has a multi-track timeline with Bezier easing, 72+ effects, and export through FFmpeg.">
           Mosyn Studio is a native Rust app that renders on the GPU through wgpu.
           It has a multi-track timeline with Bezier easing, 72+ effects, and export through FFmpeg.
         </p>
