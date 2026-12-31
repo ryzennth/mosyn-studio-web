@@ -139,10 +139,10 @@ ffmpeg -version`}</pre>
             <ul className="doc-list">
               <li>
                 <strong>Dashboard:</strong> auto-scans the shared default
-                projects folder with <strong>Refresh</strong>,{" "}
-                <strong>Open Project</strong>, and{" "}
+                projects folder with real project preview thumbnails,{" "}
+                <strong>Refresh</strong>, <strong>Open Project</strong>, and{" "}
                 <strong>Open Projects Folder</strong>, plus a Recent Projects
-                strip (up to 10 entries, safe for missing files).
+                strip (up to 10 entries, resolved to real project titles).
               </li>
               <li>
                 <strong>Layers:</strong> manage layer stacking order,
@@ -162,7 +162,7 @@ ffmpeg -version`}</pre>
               </li>
               <li>
                 <strong>Inspector:</strong> context panel on the right
-                containing six tabs:
+                containing these tabs and controls:
                 <ul className="doc-list doc-sublist">
                   <li>
                     <strong>Move &amp; Transform:</strong> XY pad, rotation
@@ -186,6 +186,11 @@ ffmpeg -version`}</pre>
                     blend modes.
                   </li>
                   <li>
+                    <strong>Audio:</strong> compact Volume (<code>0%</code> to{" "}
+                    <code>200%</code>), Mute toggle, and Fade In/Out (ms) wired
+                    to FFmpeg <code>afade</code> export filters.
+                  </li>
+                  <li>
                     <strong>Effects:</strong> pop-up browser that lets you
                     search and stack any of the 80 lazy-compiled shader effects
                     across 9 categories.
@@ -197,7 +202,8 @@ ffmpeg -version`}</pre>
                 vertical scrolling, smooth playback auto-follow with lookahead,{" "}
                 <kbd>Ctrl+Scroll</kbd> zoom, <kbd>Shift+Scroll</kbd> pan,
                 magnetic snapping, keyframe copy/paste (<kbd>Ctrl+C</kbd> /{" "}
-                <kbd>Ctrl+V</kbd>), Bezier Graph Editor for easing curves,{" "}
+                <kbd>Ctrl+V</kbd>), multi-keyframe selection (
+                <kbd>Shift+Click</kbd>), Bezier Graph Editor for easing curves,{" "}
                 <code>Group</code> / <code>Mask Group</code> /{" "}
                 <code>Exclude Group</code> actions, and{" "}
                 <code>Auto-duration</code>.
@@ -461,7 +467,7 @@ ffmpeg -version`}</pre>
               <code>stdio</code> binary separate from the windowless desktop GUI{" "}
               <code>Mosyn.exe</code>. It speaks JSON-RPC 2.0 over{" "}
               <code>stdio</code> (logs go strictly to <code>stderr</code>) and
-              exposes <strong>34 tools</strong> so AI coding agents such as
+              exposes <strong>49 tools</strong> so AI coding agents such as
               Antigravity, Claude Desktop, and Cursor can create, inspect,
               animate, preview, and export projects directly.
             </p>
@@ -512,14 +518,19 @@ ffmpeg -version`}</pre>
 }`}</pre>
             </div>
 
-            <h3>Tool Groups (34 Tools in {RELEASE_INFO.version})</h3>
+            <h3>Tool Groups (49 Tools in {RELEASE_INFO.version})</h3>
             <p>
-              Core capabilities include <code>null</code> control layers,
-              recursive intra-group <code>parent_id</code> parenting with cycle
-              validation, <code>set_camera</code>, per-<code>instance_id</code>{" "}
-              effect parameter keyframes, atomic <code>batch_keyframes</code>,{" "}
-              <code>measure_text</code>, <code>undo</code>/<code>redo</code>,
-              and <code>collect_project_assets</code>.
+              Core capabilities include <code>batch_ops</code> (single
+              round-trip with deferred auto-save), <code>get_layer</code>,{" "}
+              <code>probe_media</code>, <code>render_filmstrip</code>, inline{" "}
+              <code>return_image</code> PNG blocks, <code>split_layer</code>,{" "}
+              <code>set_audio</code>, <code>set_edge_style</code>,{" "}
+              <code>set_gradient</code>, <code>set_shape_params</code>, preset
+              management, <code>null</code> control layers, recursive
+              intra-group <code>parent_id</code> parenting,{" "}
+              <code>set_camera</code>, per-<code>instance_id</code> effect
+              parameter keyframes, atomic <code>batch_keyframes</code>,{" "}
+              <code>measure_text</code>, and <code>collect_project_assets</code>.
             </p>
             <div className="table-wrap">
               <table className="doc-table">

@@ -22,9 +22,61 @@ export interface ChangelogRelease {
  */
 export const CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
   {
+    version: "v1.4.1",
+    date: "31 Des 2026",
+    isLatest: true,
+    summary:
+      "MosynMCP.exe expanded from 38 to 49 tools with batch_ops, render_filmstrip, inline return_image PNG blocks, editor parity tools, strict effect validation, and group-safe layer operations. Portable archive: 18.40 MB (SHA-256 published alongside the release).",
+    releaseUrl: `${SITE_LINKS.repo}/releases/tag/v1.4.1`,
+    groups: [
+      {
+        category: "Added",
+        items: [
+          "MosynMCP.exe Stage 3 speed and inspection tools (38 to 49 tools, backwards-compatible): batch_ops (single round-trip with 1x deferred auto-save), get_layer (full snapshot including nested groups), probe_media, and render_filmstrip (contact sheet up to 16 timestamps in one PNG grid).",
+          "Inline MCP image blocks: added return_image: true support to render_preview_frame, export_frame_png, and render_filmstrip (emits standard image/png base64 content blocks).",
+          "Editor parity tools: update_scene (metadata and bookmarks), set_audio (gain, muted, fade_in_ms, fade_out_ms), set_edge_style (stroke, drop_shadow, glow), set_gradient, set_shape_params, save_preset, and delete_preset.",
+          "Extended layer controls: added bg_highlight_pad_x, bg_highlight_pad_y, bg_highlight_radius, typewriter_start, and typewriter_end to set_text, plus media_fill_mode to add_layer and set_fill_or_blend.",
+        ],
+      },
+      {
+        category: "Fixed",
+        items: [
+          "Strict add_effect parameter validation rejects unknown or typo parameter names with explicit errors listing valid parameters instead of silently ignoring them.",
+          "Group-safe duplicate_layers and nested layer ops: added deep ID allocation (next_element_id_deep) and recursive child ID and internal parent pointer remapping; delete_layers, duplicate_layers, and reorder_layer now work inside nested groups.",
+          "Auto-probed audio layers and transform warnings: add_layer(audio) automatically probes duration (reporting probe_warning on failure), and set_transform warns via animated_warning when editing base values of already-keyframed properties.",
+          "Auto-save performance and docs: added fonts_dirty tracking to avoid redundant font bundling scans on non-text mutations, deferred auto-save in batch_ops, and updated docs/MCP_SETUP.md from 26 to 49 tools.",
+        ],
+      },
+    ],
+  },
+  {
+    version: "v1.4.0",
+    date: "31 Des 2026",
+    summary:
+      "Real Dashboard project thumbnails, Audio gain/mute/fade controls with FFmpeg afade export filters, multi-keyframe Timeline selection, GitHub Actions CI/CD, and MosynMCP.exe Stage 2 (34 to 38 tools).",
+    releaseUrl: `${SITE_LINKS.repo}/releases/tag/v1.4.0`,
+    groups: [
+      {
+        category: "Added",
+        items: [
+          "Real Dashboard project thumbnails (dm-app): automatically renders aspect-correct offscreen preview thumbnails (max side 360px) into cache/thumbnails/<id>.png on save with mtime-based texture cache invalidation and wireframe fallback.",
+          "Audio controls and fade filters (dm-core, dm-media, dm-app): added fade_in_ms and fade_out_ms on SceneElement, compact Audio controls in the Inspector (Volume 0% to 200%, Mute toggle, Fade In/Out ms), and FFmpeg afade=t=in / afade=t=out export filter wiring.",
+          "Multi-keyframe Timeline selection (dm-app): added Shift+Click multi-keyframe toggle, coordinated drag shifting across selected keyframes on the same layer, and atomic multi-keyframe deletion.",
+          "GitHub Actions CI/CD (.github/workflows/): added ci.yml (windows-latest: plugins/registry.json check, FFmpeg setup, cargo check / cargo test --workspace) and release.yml (automated v* tag build, flat portable .zip + .sha256, and GitHub Release publishing).",
+          "MosynMCP.exe Stage 2 tools (34 to 38 tools, backwards-compatible): export_frame_png (optional straight-alpha transparency), split_layer (root and nested groups, project_ms/local_ms, single Undo), list_presets, and apply_effect_preset (single Undo with unique instance_ids).",
+        ],
+      },
+      {
+        category: "Improved",
+        items: [
+          "LRU video frame cache (dm-media): upgraded VideoFrameCache::get_or_decode to true LRU touch-on-hit eviction and increased default SceneMediaLoader cache capacity from 24 to 96 frames for smoother MP4 timeline scrubbing.",
+        ],
+      },
+    ],
+  },
+  {
     version: "v1.3.1",
     date: "30 Des 2026",
-    isLatest: true,
     summary:
       "Patch release fixing Dashboard card row overflow across window sizes and displaying real project titles in the Recent Projects strip.",
     releaseUrl: `${SITE_LINKS.repo}/releases/tag/v1.3.1`,

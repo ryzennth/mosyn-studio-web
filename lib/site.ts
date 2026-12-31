@@ -23,10 +23,10 @@ export const SITE_LINKS = {
 } as const;
 
 export const RELEASE_INFO = {
-  version: "v1.3.1",
-  archive: "MosynStudio-v1.3.1-windows-x64.zip",
-  // Set actual archive size once published (e.g. "12.40 MB"); hidden when empty.
-  size: "",
+  version: "v1.4.1",
+  archive: "MosynStudio-v1.4.1-windows-x64.zip",
+  // Verified from GitHub release API: 19,292,149 bytes (18.40 MiB).
+  size: "18.40 MB",
   binaries: "Mosyn.exe + MosynMCP.exe + assets/",
 } as const;
 
@@ -69,7 +69,11 @@ export const KEYBOARD_SHORTCUTS = [
   { keys: ["Ctrl+D"], action: "Duplicate selected layer(s)." },
   { keys: ["Ctrl+G"], action: "Group selected layers." },
   { keys: ["Ctrl+Shift+G"], action: "Ungroup the selected group." },
-  { keys: ["Shift+Click"], action: "Select a contiguous range of layers." },
+  {
+    keys: ["Shift+Click"],
+    action:
+      "Select a contiguous range of layers, or toggle multiple keyframes in the Timeline.",
+  },
   { keys: ["Ctrl+Click"], action: "Toggle individual layers in a multi-selection." },
   { keys: ["Esc"], action: "Cancel modal or Eyedropper, or clear selection." },
   { keys: ["Del"], action: "Delete selected keyframe or layer(s)." },
@@ -109,38 +113,38 @@ export const EXPORT_FORMATS = [
 
 export const MCP_TOOL_GROUPS = [
   {
-    group: "project & assets",
+    group: "project & batch",
     summary:
-      "create_project, open_project, save_project (defaults to <Documents>\\Mosyn Studio\\Projects\\ when --root is unset), get_scene_info, undo, redo, and collect_project_assets.",
+      "create_project, open_project, save_project (defaults to <Documents>\\Mosyn Studio\\Projects\\ when --root is unset), update_scene (incl. bookmarks), get_scene_info, list_layers, get_layer, batch_ops (single round-trip, 1x auto-save), probe_media, and collect_project_assets.",
   },
   {
     group: "layers & grouping",
     summary:
-      "add_layer (shape, text, media, audio, null, camera), update_layer (with intra-group parent_id and recursive cycle detection), reorder_layer, group_layers (normal/mask/exclude), and ungroup_layer.",
+      "add_layer (shape, text, media, audio, null, camera; auto-probes audio duration), update_layer (intra-group parent_id), delete_layers, duplicate_layers (group-safe ID/parent remapping), reorder_layer, split_layer (root & nested, single Undo), group_layers (normal/mask/exclude), and ungroup_layer.",
   },
   {
-    group: "camera & animation",
+    group: "animation, camera & style",
     summary:
-      "set_camera (camera_type, fov, DoF, fog), set_transform, set_keyframe, remove_keyframe, batch_keyframes (atomic + single Undo), and get_keyframes.",
+      "set_transform, set_camera, set_keyframe, keyframe_effect_param, batch_keyframes (atomic + single Undo), get_keyframes, remove_keyframe, measure_text, set_text (highlight padding/radius & typewriter range), set_fill_or_blend (incl. media_fill_mode), set_audio (gain/muted/fade), set_edge_style, set_gradient, set_shape_params, and list_fonts.",
   },
   {
-    group: "text & style",
+    group: "effects & presets",
     summary:
-      "set_text (immediate solid fill sync), measure_text (line_box vs glyph_bounds), set_fill_or_blend, and list_fonts.",
-  },
-  {
-    group: "effects",
-    summary:
-      "list_effects (min/max/default/unit/animatable metadata), add_effect, update_effect_param, keyframe_effect_param (per instance_id), and remove_effect.",
+      "list_effects (min/max/default/unit/animatable metadata), add_effect (strict param validation), update_effect_param, remove_effect, list_presets, apply_effect_preset, save_preset, and delete_preset.",
   },
   {
     group: "xml_template",
-    summary: "import_xml_template and export_xml_template for <mosyn-template version=\"1\"> files.",
+    summary:
+      "import_xml_template and export_xml_template for <mosyn-template version=\"1\"> files.",
+  },
+  {
+    group: "history",
+    summary: "undo and redo.",
   },
   {
     group: "render & export",
     summary:
-      "render_preview_frame (headless PNG) and export_media (mp4, webm, gif, png_sequence, m4a via FFmpeg).",
+      "render_preview_frame, render_filmstrip (up to 16 timestamps), export_frame_png (optional straight-alpha transparency), and export_media (mp4, webm, gif, png_sequence, m4a via FFmpeg). Preview, filmstrip, and frame tools support inline return_image PNG blocks.",
   },
 ] as const;
 
